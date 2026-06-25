@@ -1,0 +1,167 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+textarea {
+    //   min-height: 24px;   /* 2 * 24 + 20 padding */
+    //   max-height: 164px;  /* 6 * 24 + 20 padding */
+    line-height: 18px;
+    width: 100%;
+    padding: 5px;
+    overflow-y: auto;
+    // resize: none;
+
+}
+
+a {
+    text-decoration: none;
+}
+
+li {
+    list-style: none;
+}
+
+.users {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.user {
+    position: relative;
+    overflow: hidden;
+    padding: 5px 0;
+}
+
+.card {
+    width: 400px;
+    height: 600px;
+    background: rgb(34, 158, 217);
+    // position: relative;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 8px 12px;
+}
+
+.img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+textarea.input__text {
+    width: 100%;
+    /* container bo‘yicha kengligi */
+    // resize: none;
+}
+
+.input {
+    display: flex;
+    align-items: end;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+
+
+    &__text {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        font-size: 18px;
+        color: #fff;
+        border: none;
+        outline: none;
+        background: #79baf7;
+        left: 0;
+        overflow: hidden;
+
+    }
+
+    &__btn {
+        padding: 11px;
+        border: none;
+        font-size: 22px;
+        background: #0f9eca;
+        color: #fff;
+        padding: 14px 12px 6px;
+    }
+}
+
+
+
+
+
+ .xabarlar__wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    padding: 10px;
+    white-space: pre-wrap;
+    // justify-content: flex-end;
+    height: 500px;
+    padding-bottom: 20px;
+    
+}
+
+.xabarlar {
+    padding: 5px;
+    width: 250px;
+    border: solid red 2px;
+    border-radius: 15px 15px 15px 0;
+    margin-left: 8px;
+    min-height: 68px;
+
+    position: relative;
+    color: #F9f9f9;
+    font-size: 18px;
+}
+
+.xabarla {
+    width: 250px;
+    border: solid rgb(0, 26, 255) 2px;
+    border-radius: 15px 15px 0 15px;
+    margin-left: 125px;
+    min-height: 68px;
+
+    padding: 5px;
+    position: relative;
+    color: #F9f9f9;
+}
+
+.avatar {
+    height: 27px;
+    width: 27px;
+    border-radius: 50%;
+}
+
+.xabarlar__top {
+    display: flex;
+    gap: 5px;
+    margin-left: 8px;
+}
+
+.xabarlar__right {
+    margin-left: 130px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.xabarlar__time {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    color: #F9f9f9;
+    font-size: 11px;
+}
