@@ -1,0 +1,47 @@
+# Netlify sozlamalari: GitHub'ga ulangach, sayt shu fayl bo'yicha avtomatik yig'iladi.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 7 va vite-plugin-pwa 2 uchun Node 20.19+ kerak
+  NODE_VERSION = "22"
+
+# Bitta sahifali ilova: noma'lum manzillar index.html ga yo'naltiriladi
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Service worker va manifest keshlanmasin, aks holda yangilanishlar kech yetib boradi
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/workbox-*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/registerSW.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Vite fayl nomiga xesh qo'shadi, shuning uchun /assets uzoq keshlanadi
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,16 +1,32 @@
-# React + Vite
+# Chat — React + Vite PWA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ikki foydalanuvchi o'rtasidagi oddiy chat ilovasi. Sayt **PWA**: uni telefonga ilova sifatida o'rnatish mumkin va internet bo'lmaganda ham ishlaydi (xabarlar brauzerning localStorage'ida saqlanadi).
 
-Currently, two official plugins are available:
+## Ishga tushirish
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev       # ishlab chiqish rejimi
+npm run build     # production build (dist/)
+npm run preview   # build'ni lokal tekshirish: PWA faqat build'da ishlaydi
+```
 
-## React Compiler
+## PWA
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- `vite.config.js` — `vite-plugin-pwa` sozlamalari: ilova nomi, ranglar, ikonkalar va offline kesh.
+- `public/` — ikonkalar: `icon.svg` (favicon), `pwa-*.png` (Android), `maskable-icon-512x512.png` (Android moslashuvchan ikonka), `apple-touch-icon-180x180.png` (iPhone).
+- Yangi versiya joylanganda ilova keyingi ochilishida o'zi yangilanadi.
 
-## Expanding the ESLint configuration
+### Telefonga o'rnatish
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Android (Chrome):** saytni oching → menyu (⋮) → **Ilovani o'rnatish** / **Install app**.
+- **iPhone (Safari):** saytni oching → **Ulashish** tugmasi → **Bosh ekranga qo'shish** / **Add to Home Screen**.
+
+## Netlify'ga joylash
+
+`netlify.toml` tayyor: build buyrug'i, `dist` papkasi, Node 22 va PWA fayllari uchun kesh sarlavhalari.
+
+1. [app.netlify.com](https://app.netlify.com) → **Add new site** → **Import an existing project** → GitHub → shu repo.
+2. Sozlamalar `netlify.toml` dan avtomatik olinadi → **Deploy**.
+
+PWA faqat HTTPS orqali ishlaydi; Netlify buni avtomatik ta'minlaydi.
